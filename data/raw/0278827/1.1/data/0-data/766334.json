@@ -1,0 +1,86 @@
+{
+   "source" : "Datacite",
+   "files" : [
+      {
+         "checksum" : {
+            "algorithm" : "MD5",
+            "value" : "b51c3f56ab740b61bcbd3874c2412992"
+         },
+         "name" : "dataset-766334_nitrogen-and-carbon-fixation-rates-bulk-seawater__v1.tsv",
+         "url" : "https://darchive.mblwhoilibrary.org/server/api/core/bitstreams/ca7fb722-8d42-5021-bd4a-546392072062/content",
+         "type" : {
+            "name" : "Tab Separated Values (.tsv)",
+            "id" : "http://lod.bco-dmo.org/id/file-type/194",
+            "mimetype" : "text/tab-separated-values"
+         },
+         "bytesize" : 16525,
+         "mimetype" : "text/tsv",
+         "whoas_id" : "ca7fb722-8d42-5021-bd4a-546392072062"
+      },
+      {
+         "checksum" : {
+            "algorithm" : "MD5",
+            "value" : "b5125b2e5bdcc61978dae454360657d0"
+         },
+         "name" : "dataset-766334_nitrogen-and-carbon-fixation-rates-bulk-seawater__v1_README.txt",
+         "url" : "https://darchive.mblwhoilibrary.org/server/api/core/bitstreams/ea6b37f0-bfc8-5b82-8e2e-33fbcdeef199/content",
+         "type" : {
+            "name" : "Plain Text",
+            "id" : "http://lod.bco-dmo.org/id/file-type/567",
+            "mimetype" : "text/plain"
+         },
+         "bytesize" : 184,
+         "mimetype" : "text/plain",
+         "whoas_id" : "ea6b37f0-bfc8-5b82-8e2e-33fbcdeef199"
+      },
+      {
+         "checksum" : {
+            "algorithm" : "MD5",
+            "value" : "eb6250bd77ee6551dfe43c40c61d468f"
+         },
+         "name" : "Dataset_description.pdf",
+         "url" : "https://darchive.mblwhoilibrary.org/server/api/core/bitstreams/95621819-30b4-52d6-b032-5c3a8860d039/content",
+         "type" : {
+            "name" : "Portable Document Format (.pdf)",
+            "id" : "http://lod.bco-dmo.org/id/file-type/336",
+            "mimetype" : "application/pdf"
+         },
+         "bytesize" : 41705,
+         "mimetype" : "application/pdf",
+         "whoas_id" : "95621819-30b4-52d6-b032-5c3a8860d039"
+      },
+      {
+         "checksum" : {
+            "algorithm" : "MD5",
+            "value" : "569fe57a4894095d225483c77231a670"
+         },
+         "name" : "NOAA_ISO19115-2.xml",
+         "url" : "https://darchive.mblwhoilibrary.org/server/api/core/bitstreams/d8dee0ba-c515-54cc-ab67-02e0ca0bb1a9/content",
+         "type" : {
+            "name" : "ISO 19115-2 (NOAA Profile)",
+            "id" : "http://lod.bco-dmo.org/id/file-type/193",
+            "mimetype" : "application/xml"
+         },
+         "bytesize" : 61180,
+         "mimetype" : "text/xml",
+         "whoas_id" : "d8dee0ba-c515-54cc-ab67-02e0ca0bb1a9"
+      }
+   ],
+   "relations" : [
+      {
+         "relatedIdentifier" : "http://lod.bco-dmo.org/id/dataset/766334",
+         "relationType" : "IsVersionOf",
+         "relatedIdentifierType" : "URL"
+      }
+   ],
+   "licenses" : [
+      {
+         "name" : "Creative Commons Attribution 4.0 International",
+         "url" : "https://creativecommons.org/licenses/by/4.0/legalcode"
+      }
+   ],
+   "description" : "Nitrogen and carbon fixation rates from bulk water samples from RV/Atlantic cruise AT39-05, Feb-Mar 2018.\n\n For a complete list of measurements, refer to the full dataset description in the supplemental file 'Dataset_description.pdf'. The most current version of this dataset is available at: https://www.bco-dmo.org/dataset/766334",
+   "url" : "https://doi.org/10.26008/1912/bco-dmo.766334.1",
+   "id" : "doi:10.26008/1912/bco-dmo.766334.1",
+   "title" : "Nitrogen and carbon fixation rates from bulk water samples from RV/Atlantic cruise AT39-05, Feb-Mar 2018"
+}

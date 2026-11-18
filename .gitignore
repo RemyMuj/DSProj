@@ -1,0 +1,4 @@
+## ignore extra/temp files
+__pycache__/*
+*.zip
+temp/*

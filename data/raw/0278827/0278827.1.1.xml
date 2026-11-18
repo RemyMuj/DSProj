@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<accession manifest_version="2">
+  <head>
+    <id>0278827</id>
+    <version>1.1</version>
+    <timestamp>2023-05-27 05:05:29+00</timestamp>
+    <host>master.ams.ncei.noaa.gov</host>
+    <directory>/nodc/archive/arc0213/0278827/1.1/</directory>
+    <file_count>12</file_count>
+    <byte_count>312740</byte_count>
+  </head>
+  <body>
+    <files>
+      <file>
+        <path>NCEI-Readme.txt</path>
+        <digest algorithm="md5">e91932714ba31f21222c897c53a16b96</digest>
+        <digest algorithm="sha1">82edb6b02edde6773d1dbf60f0daa14dd0a2399a</digest>
+        <digest algorithm="sha256">8a28ff0cfd348380edf08df45dffd3af0f7b21e36693b33c2caacf099fc00e47</digest>
+        <digest algorithm="sha384">5f34016a6e2d1509b8a30b4831c1a216df54bb1e865cea0fb6a1ce6f94ac19c39f8abea4ce4fd1d2fc9dbbcc808a7158</digest>
+        <digest algorithm="sha512">3ef7e6ffc7c31d8f016ae4c3654e4476ffebdeef8984c1cca0da3cd3b8410e5b19b0d985d06ecd58609ddce2f39a6add62c08580e018351ab2827c4b06da39c2</digest>
+        <type_category>regular</type_category>
+        <type>text</type>
+        <permissions>-rw-rw-r--</permissions>
+        <linkcount>1</linkcount>
+        <user>root</user>
+        <group>root</group>
+        <size>1847</size>
+        <blksize>32768</blksize>
+        <blocks>8</blocks>
+        <modtime>2018-06-07 19:47:08+00</modtime>
+        <changetime>2023-05-27 05:05:28+00</changetime>
+        <acctime>2023-05-27 05:05:29+00</acctime>
+        <sumtime>2023-05-27 05:05:29+00</sumtime>
+        <inode>117443202</inode>
+      </file>
+      <file>
+        <path>about</path>
+        <digest algorithm="md5">d41d8cd98f00b204e9800998ecf8427e</digest>
+        <digest algorithm="sha1">da39a3ee5e6b4b0d3255bfef95601890afd80709</digest>
+        <digest algorithm="sha256">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</digest>
+        <digest algorithm="sha384">38b060a751ac96384cd9327eb1b1e36a21fdb71114be07434c0cc7bf63f6e1da274edebfe76f65fbd51ad2f14898b95b</digest>
+        <digest algorithm="sha512">cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e</digest>
+        <type_category>irregular</type_category>
+        <type>directory</type>
+        <permissions>drwxrwxr-x</permissions>
+        <linkcount>2</linkcount>
+        <user>root</user>
+        <group>root</group>
+        <size>4096</size>
+        <blksize>32768</blksize>
+        <blocks>8</blocks>
+        <modtime>2023-05-27 05:04:02+00</modtime>
+        <changetime>2023-05-27 05:05:29+00</changetime>
+        <acctime>2023-05-27 05:05:29+00</acctime>
+        <sumtime>2023-05-27 05:05:29+00</sumtime>
+        <inode>117443200</inode>
+      </file>
+      <file>
+        <path>about/0278827_lonlat.txt</path>
+        <digest algorithm="md5">46a4e496e4a206f412081ebdcba8eea0</digest>
+        <digest algorithm="sha1">60516e0612d636191daaf61f622d517c6c0d99e5</digest>
+        <digest algorithm="sha256">346b07e0db83c106aea99068f175a2fa81632232a728400b763cf592521327db</digest>
+        <digest algorithm="sha384">d612d768042d9b9ab46a1d1d541d1f2c5fe5ba5c3439d72d6db043bd1ea0974798ef056234defb61f23492c14233f0a3</digest>
+        <digest algorithm="sha512">9cb8b8be3164c351a3710e56026ffb9d86641b45a0daab8aefaf620d6c9c70d76969a6b820ef529da57e7a6a5454ed2f0bae4f3094f4d9f786a08a7b460ab6b2</digest>
+        <type_category>regular</type_category>
+        <type>text</type>
+        <permissions>-rw-rw-r--</permissions>
+        <linkcount>1</linkcount>
+        <user>root</user>
+        <group>root</group>
+        <size>160</size>
+        <blksize>32768</blksize>
+        <blocks>8</blocks>
+        <modtime>2023-05-27 05:03:21+00</modtime>
+        <changetime>2023-05-27 05:05:28+00</changetime>
+        <acctime>2023-05-27 05:05:29+00</acctime>
+        <sumtime>2023-05-27 05:05:29+00</sumtime>
+        <inode>117443204</inode>
+      </file>
+      <file>
+        <path>about/0278827_map.jpg</path>
+        <digest algorithm="md5">0168cb9a9a3273321f5e0bdaf5a926d8</digest>
+        <digest algorithm="sha1">ddd906ac33e0f221e6096529435585a58375dd3b</digest>
+        <digest algorithm="sha256">6960fbeabe597fb1e58a1011d8eeff3503e1fbe16d00ad2d2093c5b110f36175</digest>
+        <digest algorithm="sha384">a66a20b1ed24b14d2bb06e157b7beb738792833379b0486febd242633852acc55f007b742a2962597160b199a6cec5bf</digest>
+        <digest algorithm="sha512">912ae366ca0fc276ec5dff218148219e15a415243bf1bd580958551b6bde58c0b973dac96ff61b0321a965d67335d93ee68509e7c4462b306cd8e99161dd269f</digest>
+        <type_category>regular</type_category>
+        <type>binary</type>
+        <permissions>-rw-rw-r--</permissions>
+        <linkcount>1</linkcount>
+        <user>root</user>
+        <group>root</group>
+        <size>173302</size>
+        <blksize>32768</blksize>
+        <blocks>344</blocks>
+        <modtime>2023-05-27 05:04:02+00</modtime>
+        <changetime>2023-05-27 05:05:28+00</changetime>
+        <acctime>2023-05-27 05:05:29+00</acctime>
+        <sumtime>2023-05-27 05:05:29+00</sumtime>
+        <inode>117443205</inode>
+      </file>
+      <file>
+        <path>about/journal.txt</path>
+        <digest algorithm="md5">11813e62ecd644b69c4d57ddc67f4859</digest>
+        <digest algorithm="sha1">d7d991a486b520660b468babb0978fe59bb34ec2</digest>
+        <digest algorithm="sha256">f51bb643dfdcff177734dbbed89a32cfd338c7df1b73c0673aec8daa4f8522b4</digest>
+        <digest algorithm="sha384">86dcc3ae9fa8190c6aa18cae06a21b1d36f5d5b0ea8338e050e56aa8698a73bf0f023dd6eb31301872bc69bac326bf23</digest>
+        <digest algorithm="sha512">9466019e9d5174b87bff29cc1a4bb506509efec0881e8b395ea1bb6878ab491f8572ba0cf66d5642dbad84e8f0d8f64a3154450e260b60ccf211b71fb67bc779</digest>
+        <type_category>regular</type_category>
+        <type>text</type>
+        <permissions>-rw-rw-r--</permissions>
+        <linkcount>1</linkcount>
+        <user>root</user>
+        <group>root</group>
+        <size>1922</size>
+        <blksize>32768</blksize>
+        <blocks>8</blocks>
+        <modtime>2023-05-27 05:04:16+00</modtime>
+        <changetime>2023-05-27 05:05:28+00</changetime>
+        <acctime>2023-05-27 05:05:29+00</acctime>
+        <sumtime>2023-05-27 05:05:29+00</sumtime>
+        <inode>117443206</inode>
+      </file>
+      <file>
+        <path>data</path>
+        <digest algorithm="md5">d41d8cd98f00b204e9800998ecf8427e</digest>
+        <digest algorithm="sha1">da39a3ee5e6b4b0d3255bfef95601890afd80709</digest>
+        <digest algorithm="sha256">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</digest>
+        <digest algorithm="sha384">38b060a751ac96384cd9327eb1b1e36a21fdb71114be07434c0cc7bf63f6e1da274edebfe76f65fbd51ad2f14898b95b</digest>
+        <digest algorithm="sha512">cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e</digest>
+        <type_category>irregular</type_category>
+        <type>directory</type>
+        <permissions>drwxrwxr-x</permissions>
+        <linkcount>3</linkcount>
+        <user>root</user>
+        <group>root</group>
+        <size>4096</size>
+        <blksize>32768</blksize>
+        <blocks>8</blocks>
+        <modtime>2023-05-27 05:03:41+00</modtime>
+        <changetime>2023-05-27 05:05:29+00</changetime>
+        <acctime>2023-05-27 05:05:29+00</acctime>
+        <sumtime>2023-05-27 05:05:29+00</sumtime>
+        <inode>117443201</inode>
+      </file>
+      <file>
+        <path>data/0-data</path>
+        <digest algorithm="md5">d41d8cd98f00b204e9800998ecf8427e</digest>
+        <digest algorithm="sha1">da39a3ee5e6b4b0d3255bfef95601890afd80709</digest>
+        <digest algorithm="sha256">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</digest>
+        <digest algorithm="sha384">38b060a751ac96384cd9327eb1b1e36a21fdb71114be07434c0cc7bf63f6e1da274edebfe76f65fbd51ad2f14898b95b</digest>
+        <digest algorithm="sha512">cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e</digest>
+        <type_category>irregular</type_category>
+        <type>directory</type>
+        <permissions>drwxrwxr-x</permissions>
+        <linkcount>2</linkcount>
+        <user>root</user>
+        <group>root</group>
+        <size>4096</size>
+        <blksize>32768</blksize>
+        <blocks>8</blocks>
+        <modtime>2023-05-27 05:03:41+00</modtime>
+        <changetime>2023-05-27 05:05:29+00</changetime>
+        <acctime>2023-05-27 05:05:29+00</acctime>
+        <sumtime>2023-05-27 05:05:29+00</sumtime>
+        <inode>117443203</inode>
+      </file>
+      <file>
+        <path>data/0-data/766334.json</path>
+        <digest algorithm="md5">d68cebdaa4394c6740e004a75303a378</digest>
+        <digest algorithm="sha1">7dd20a49c75b9a72608f9b08ec5ea3c7fcc5ad69</digest>
+        <digest algorithm="sha256">96583e9ea3e0a92bb3ddc3b0a55d357ab91c2a2d6791d6cfdc0b67d21bf7ba7e</digest>
+        <digest algorithm="sha384">9085ac3adf3f0bb0ac2051496f27c2dbb802e9916daba2bdcdee6030cca2c9d902d3738d75112b6b7c453b48b262fe04</digest>
+        <digest algorithm="sha512">812eeab17a5feb2bdc3ee8cd4459360437c826c219f29453bd50bbb0308842b9a3774dec78b562e51be55a3ed8dc5f281dab9d84577e4c706d0c12e8bdd21e63</digest>
+        <type_category>regular</type_category>
+        <type>text</type>
+        <permissions>-rw-rw-r--</permissions>
+        <linkcount>1</linkcount>
+        <user>root</user>
+        <group>root</group>
+        <size>3627</size>
+        <blksize>32768</blksize>
+        <blocks>8</blocks>
+        <modtime>2023-04-18 22:49:21+00</modtime>
+        <changetime>2023-05-27 05:05:28+00</changetime>
+        <acctime>2023-05-27 05:05:29+00</acctime>
+        <sumtime>2023-05-27 05:05:29+00</sumtime>
+        <inode>117443207</inode>
+      </file>
+      <file>
+        <path>data/0-data/Dataset_description.pdf</path>
+        <digest algorithm="md5">eb6250bd77ee6551dfe43c40c61d468f</digest>
+        <digest algorithm="sha1">fe1404c9263e502add5c0c8fe614b79d5592a884</digest>
+        <digest algorithm="sha256">88eb67ea6a276ad37249ab5b297fadad5182131d03131f0c40ab185b63617f65</digest>
+        <digest algorithm="sha384">e484ce5a531ad09ceaa4ead2f8d79b9471ef36b2c8ad55b1414b367455ac960d5206f20893a48822bbd3d6ea0aa18133</digest>
+        <digest algorithm="sha512">4dab8c417531943fdf3e4000a8249be2be96e8df6812f691c886e87aedb20b9ad78f2de82fbe2f99560ac05cd44f4b369236847786216324015582eea03016ac</digest>
+        <type_category>regular</type_category>
+        <type>binary</type>
+        <permissions>-rw-rw-r--</permissions>
+        <linkcount>1</linkcount>
+        <user>root</user>
+        <group>root</group>
+        <size>41705</size>
+        <blksize>32768</blksize>
+        <blocks>88</blocks>
+        <modtime>2020-05-04 15:10:10+00</modtime>
+        <changetime>2023-05-27 05:05:29+00</changetime>
+        <acctime>2023-05-27 05:05:29+00</acctime>
+        <sumtime>2023-05-27 05:05:29+00</sumtime>
+        <inode>117443208</inode>
+      </file>
+      <file>
+        <path>data/0-data/NOAA_ISO19115-2.xml</path>
+        <digest algorithm="md5">569fe57a4894095d225483c77231a670</digest>
+        <digest algorithm="sha1">341c2b7eb251c747278d58e3d4f00a8cbbf390e1</digest>
+        <digest algorithm="sha256">5ce0a78336e93b7db5a15f7b35836c2f8cf59fd50aaf2a7a5d49a57bde3cf5d3</digest>
+        <digest algorithm="sha384">be14dec36cf66ed388cb3b7e8f88845bdbdcc4906b921ebe23ea988419003b3884d85677f65ec98788ada7527a7b3b49</digest>
+        <digest algorithm="sha512">cd5ec5c874870db35a9989dc1e8820d7e5f8878d1684b3860dfc4289613ec6083696a3a777af175d350f96dbd29ef1958e3bdb91defc6689953c99fcb2d1c00c</digest>
+        <type_category>regular</type_category>
+        <type>text</type>
+        <permissions>-rw-rw-r--</permissions>
+        <linkcount>1</linkcount>
+        <user>root</user>
+        <group>root</group>
+        <size>61180</size>
+        <blksize>32768</blksize>
+        <blocks>120</blocks>
+        <modtime>2020-05-04 15:10:10+00</modtime>
+        <changetime>2023-05-27 05:05:29+00</changetime>
+        <acctime>2023-05-27 05:05:29+00</acctime>
+        <sumtime>2023-05-27 05:05:29+00</sumtime>
+        <inode>117443209</inode>
+      </file>
+      <file>
+        <path>data/0-data/dataset-766334_nitrogen-and-carbon-fixation-rates-bulk-seawater__v1.tsv</path>
+        <digest algorithm="md5">b51c3f56ab740b61bcbd3874c2412992</digest>
+        <digest algorithm="sha1">f47a6f579ab091b46deebf563cc05cf79889d4a2</digest>
+        <digest algorithm="sha256">2b1a23ca21c7f691db947965e5a57b59a6e59536abb2af3a4f038f48224e5c58</digest>
+        <digest algorithm="sha384">fbe25f5e1a17cbdb8859a16ae193d0cc0d9aa397200ee541569f3dee43de0b3aab2702162adf7488e59feff1deb981ba</digest>
+        <digest algorithm="sha512">5dc4f15ca4484eeb2c4bb6edc3f56aae9bbdaad8b8cca84a826d60fa145865360d9b09050745a2255c7beff7f14d1a77299763a34f0cc4e35334dc35db19e79d</digest>
+        <type_category>regular</type_category>
+        <type>text</type>
+        <permissions>-rw-rw-r--</permissions>
+        <linkcount>1</linkcount>
+        <user>root</user>
+        <group>root</group>
+        <size>16525</size>
+        <blksize>32768</blksize>
+        <blocks>40</blocks>
+        <modtime>2020-05-04 15:10:10+00</modtime>
+        <changetime>2023-05-27 05:05:29+00</changetime>
+        <acctime>2023-05-27 05:05:29+00</acctime>
+        <sumtime>2023-05-27 05:05:29+00</sumtime>
+        <inode>117443210</inode>
+      </file>
+      <file>
+        <path>data/0-data/dataset-766334_nitrogen-and-carbon-fixation-rates-bulk-seawater__v1_README.txt</path>
+        <digest algorithm="md5">b5125b2e5bdcc61978dae454360657d0</digest>
+        <digest algorithm="sha1">8ad2e5683d6e99bd45da9bf2e0e3ffbf1c4e9d33</digest>
+        <digest algorithm="sha256">bac23faef44c65c0c2e5772e80faabd36bf8343180a4ab3433a108937c59c40e</digest>
+        <digest algorithm="sha384">0190b68e093d1931091760ecaa192a993725117714a862e328240e55a384c616d472a94e0d5c90c591649787d2ad0f83</digest>
+        <digest algorithm="sha512">edc7880068c86d85deaf31c162374609949694ff52e577769e1f7d47048f85b9360ab794d3335e9362dc4002e21e4a2f7081a1e43b9f4b5dde81818709df8212</digest>
+        <type_category>regular</type_category>
+        <type>text</type>
+        <permissions>-rw-rw-r--</permissions>
+        <linkcount>1</linkcount>
+        <user>root</user>
+        <group>root</group>
+        <size>184</size>
+        <blksize>32768</blksize>
+        <blocks>8</blocks>
+        <modtime>2020-05-04 15:10:10+00</modtime>
+        <changetime>2023-05-27 05:05:29+00</changetime>
+        <acctime>2023-05-27 05:05:29+00</acctime>
+        <sumtime>2023-05-27 05:05:29+00</sumtime>
+        <inode>117443211</inode>
+      </file>
+    </files>
+  </body>
+</accession>
