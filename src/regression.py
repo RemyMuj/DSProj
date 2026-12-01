@@ -86,6 +86,7 @@ if VERBOSE:
     print(f"{n_train} training sample(s).")
     print(f"{n_test} test sample(s).")
 
+
 ### Train Linear Regression Model ###
 print(f"\nLinear Regression:\n{'=' * 32}")
 # Fit Model
@@ -96,34 +97,43 @@ print(f"Fitted Parameters = {linModel.coef_}")
 print(f"Training loss = {linModel.score(x_train, y_train)}")
 print(f"Test loss = {linModel.score(x_test, y_test)}")
 
-# Report Per-Station Fits (WIP)
+# Report Per-Station Fits
 if PERSTATION:
     tempModel = LinearRegression()
     for i in range(ns):
         tempModel.fit(x_train_stat[i], y_train_stat[i])
         print(f"Station {stat[i]} params = {tempModel.coef_}")
 
-### Train Logistic Regression Model ###
+
+### Train Logistic Regression Model ### (WIP)
+print(f"\nLogistic Regression:\n{'=' * 32}")
 # Fit Model
-logModel = 5
+logModel = LinearRegression().fit(x_train, y_train)
 
 # Report Training Results
-# BLANK
+print(f"Fitted Parameters = {linModel.coef_}")
+print(f"Training loss = {linModel.score(x_train, y_train)}")
+print(f"Test loss = {linModel.score(x_test, y_test)}")
 
 # Report Per-Station Fits
 if PERSTATION:
-    blank = 5
+    tempModel = LinearRegression()
+    for i in range(ns):
+        tempModel.fit(x_train_stat[i], y_train_stat[i])
+        print(f"Station {stat[i]} params = {tempModel.coef_}")
 
-### Train Baseline Model (WIP) ###
+
+### Train Theory Model ### (WIP)
 print(f"\nTheoretical Model:\n{'=' * 32}")
-# Training
-theoryModel = cm(nr=2)
-"""
-epochsTrained = 10
-lossHist_train, lossHist_test = theoryModel.fit(
-    x_train, y_train, epochs=epochsTrained, valX=x_test, valy=y_test, verbose=VERBOSE
-)
+# Fit Model
+theoryModel = cm(nr=2).fit(x_train, y_train)
 
+# Report Training Results
+print(f"Fitted Parameters = {linModel.coef_}")
+print(f"Training loss = {linModel.score(x_train, y_train)}")
+print(f"Test loss = {linModel.score(x_test, y_test)}")
+
+"""
 # Loss history graph
 fig, ax = plt.subplots()
 fig.suptitle("Theory Model Training History")
@@ -139,27 +149,57 @@ if SHOWPLOTS:
     fig.show()
 """
 
-### Train Decision Tree Model ###
-# Fit Model
+# Report Per-Station Fits
+if PERSTATION:
+    tempModel = LinearRegression()
+    for i in range(ns):
+        tempModel.fit(x_train_stat[i], y_train_stat[i])
+        print(f"Station {stat[i]} params = {tempModel.coef_}")
+
+
+### Train Decision Tree Regression Model ### (WIP)
+print(f"\nDecision Tree Regression:\n{'=' * 32}")
+# Tune Hyperparameters (WIP)
 treeModel = DecisionTreeRegressor(random_state=RNGSEED)
+# GridSearch
+
+# Fit Tuned Model
+treeModel = treeModel.fit(x_train, y_train)
 
 # Report Training Results
-# BLANK
+print(f"Fitted Parameters = {linModel.coef_}")
+print(f"Training loss = {linModel.score(x_train, y_train)}")
+print(f"Test loss = {linModel.score(x_test, y_test)}")
 
 # Report Per-Station Fits
 if PERSTATION:
-    blank = 5
+    tempModel = LinearRegression()
+    for i in range(ns):
+        tempModel.fit(x_train_stat[i], y_train_stat[i])
+        print(f"Station {stat[i]} params = {tempModel.coef_}")
 
-### Train Random Forest Model ###
-# Fit Model
+
+### Train Random Forest Regression Model ### (WIP)
+print(f"\nRandom Forest Regression:\n{'=' * 32}")
+# Tune Hyperparameters (WIP)
 rfModel = RandomForestRegressor(random_state=RNGSEED)
+# GridSearch
+
+# Fit Model
+rfModel = rfModel.fit(x_train, y_train)
 
 # Report Training Results
-# BLANK
+print(f"Fitted Parameters = {linModel.coef_}")
+print(f"Training loss = {linModel.score(x_train, y_train)}")
+print(f"Test loss = {linModel.score(x_test, y_test)}")
 
 # Report Per-Station Fits
 if PERSTATION:
-    blank = 5
+    tempModel = LinearRegression()
+    for i in range(ns):
+        tempModel.fit(x_train_stat[i], y_train_stat[i])
+        print(f"Station {stat[i]} params = {tempModel.coef_}")
+
 
 ### Save Trained Models ###
 with open(modeldir + f"lin_{TARGETABREV}.pkl", "wb") as f:
