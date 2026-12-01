@@ -20,7 +20,7 @@ resultsdir = "../results/"
 
 TARGETVAR = "N2_fix"
 TARGETABREV = "N2"
-PERSTATION = False  # Run and show per-station fitted param values
+PERSTATION = True  # Run and show per-station fitted param values
 RNGSEED = 42
 SHOWPLOTS = True
 VERBOSE = True
@@ -67,6 +67,19 @@ y_train = ds.loc[trainInd, TARGETVAR]
 x_test = ds.loc[testInd, ["temp", "Fe", "P"]]
 y_test = ds.loc[testInd, TARGETVAR]
 
+## Make per-station divisions of training set
+if PERSTATION:
+    stat = []
+    x_train_stat = []
+    y_train_stat = []
+    for s in np.unique_counts(ds["Station"]).values:
+        si = ds[ds["Station"] == s].index
+        si = si[np.isin(si, trainInd)]
+
+        stat.append(s)
+        x_train_stat.append(ds.loc[si, ["temp", "Fe", "P"]])
+        y_train_stat.append(ds.loc[si, TARGETVAR])
+
 if VERBOSE:
     n_train = len(trainInd)
     n_test = n - n_train
@@ -86,10 +99,9 @@ print(f"Test loss = {linModel.score(x_test, y_test)}")
 # Report Per-Station Fits (WIP)
 if PERSTATION:
     tempModel = LinearRegression()
-    for s in np.unique_counts(ds["Station"]).values:
-        statInd = np.delete(np.append(ds[ds["Station"] == s].index, testInd), testInd)
-        tempModel.fit(x_train.loc[statInd, :], y_train[statInd])
-        print(f"Station {s} params = {tempModel.coef_}")
+    for i in range(ns):
+        tempModel.fit(x_train_stat[i], y_train_stat[i])
+        print(f"Station {stat[i]} params = {tempModel.coef_}")
 
 ### Train Logistic Regression Model ###
 # Fit Model
