@@ -76,14 +76,14 @@ lags, gammas, npairs = gsmodels.getEmpVario(
     resGrid,
     (longcoords, latcoords),
     [0, 1],  # axes long which the coordinates apply
-    10,  # number of fixed width bins
+    6,  # number of fixed width bins
     graph=True,
     graphTitle=f"{MODELNAME} {TARGETNAME} Residuals",
     graphFilename=resultsdir + f"graph_{MODELABREV}_{TARGETABREV}_varIso",
 )
 
 ### Fit Isotropic Variogram Models ###
-gaussParamsGuess = [0.03, 15, 0.01]
+gaussParamsGuess = [2.5, 15, 0.01]
 gaussParams, fval = gsmodels.fitVarFun(
     gaussParamsGuess,
     lags,
@@ -95,7 +95,7 @@ gaussModel = lambda x: gsmodels.varfun_basic(gaussParams, x, 0)
 if VERBOSE:
     print(f"Gaussian Variogram Loss = {fval:.5e}")
 
-expParamsGuess = [0.01, 15, 0.01]
+expParamsGuess = [2.5, 15, 0.01]
 expParams, fval = gsmodels.fitVarFun(
     expParamsGuess,
     lags,
@@ -109,7 +109,7 @@ if VERBOSE:
 
 plots.plot_varioFit(
     lags,
-    vars,
+    gammas,
     npairs,
     [gaussModel, expModel],
     ["Gaussian", "Exponential"],
@@ -119,13 +119,25 @@ plots.plot_varioFit(
 )
 
 ### Get Kriging Maps ###
-## Choose Variogram Model (WIP)
-chosenModelName = "Isotropic Exponential"
+## Choose Variogram Model
+chosenModelName = "Isotropic Exponential Variogram"
 chosenModel = gsmodels.GSBasic(expParams, 1, name=chosenModelName, useCovar=False)
+chosenModel.setData(resGrid, (longcoords, latcoords), (0, 1))
 
-## Set optional arguments (WIP)
+## Set optional arguments
 krig_args = {}
-krig_interp_kwargs = {}
+krig_interp_kwargs = {
+    "hval": longcoords,
+    "hrange": np.linspace(longmin, longmax, 6),
+    "hlabels": [f"{x:.2f}" + r"$^\circ$" for x in np.linspace(longmin, longmax, 6)],
+    "haxis": 0,
+    "hvarname": "Longitude",
+    "vval": latcoords,
+    "vrange": np.linspace(latmin, latmax, 6),
+    "vlabels": [f"{x:.2f}" + r"$^\circ$" for x in np.linspace(latmin, latmax, 6)],
+    "vaxis": 1,
+    "vvarname": "Latitude",
+}
 
 ## Calculate/Load Kriging map data
 kmean, kvar = gsmodels.getKrigingMap(
@@ -148,8 +160,8 @@ if kmean.size > 0:
         kvar,
         np.nanmean(kmean),
         filename=resultsdir + f"graph_{MODELABREV}_{TARGETABREV}_ok",
-        graphTitle=f"{MODELNAME} {TARGETNAME} Kriging Results",
-        graphSubTitle=f"({chosenModelName})",
+        graphTitle=f"{TARGETNAME} Kriging Results",
+        graphSubTitle=f"({MODELNAME} Residuals, {chosenModelName})",
         original=(resGrid if DEBUG else []),
         original_points=(resIndices if DEBUG else []),
         original_check=DEBUG,
