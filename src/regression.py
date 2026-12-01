@@ -3,45 +3,69 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from chemModel import ChemModel as cm
+from sklearn.linear_model import LinearRegression
+import statsmodels.api as sm
+from chemModel import ChemModel as cm  # Custom Theory Model
 from sklearn.tree import DecisionTreeRegressor
+from sklearn.ensemble import RandomForestRegressor
+import sklearn.model_selection as skmod
+
+import pickle
+import sys
 
 ### Directories and Constants ###
 datadir = "../data/processed/"
 modeldir = "../models/"
 resultsdir = "../results/"
 
-TARGETVAR = "N2"
+TARGETVAR = "N2_fix"
+TARGETABREV = "N2"
+PERSTATION = False  # Run and show per-station fitted param values
 RNGSEED = 42
 SHOWPLOTS = True
 VERBOSE = True
 
+### Intake optional commandline arguments ###
+if len(sys.argv) > 1:
+    if len(sys.argv) != 3:
+        print(f"Correct Usage:{sys.argv[0]} [Target column name] [Target abrev]")
+        exit()
+    TARGETVAR = sys.argv[1]
+    TARGETABREV = sys.argv[2]
+
 rng = np.random.default_rng(seed=42)
 
 ### Train/Test Data Splits ###
+# Load data without NaN rows
 ds = pd.read_csv(datadir + "data.csv")
+
+if VERBOSE:
+    print(
+        f'Removed {len(ds[np.isnan(ds[TARGETVAR])].index)} row(s) with missing "{TARGETVAR}" value.'
+    )
+ds.drop(ds[np.isnan(ds[TARGETVAR])].index, inplace=True)
+ds.reset_index(inplace=True)
+
 n = np.shape(ds)[0]
 ns = len(np.unique_counts(ds["Station"]).values)
 
 ## Random Data Split
 trainInd = rng.choice(np.arange(n), round(n * 0.8), replace=False)
-trainMask = np.array([index in trainInd for index in range(n)])
-testMask = trainMask == False
+testInd = np.delete(np.arange(n), trainInd)
 
 # Redo index choice until both train and test have atleast 1 sample per a location
 while (
-    len(np.unique(ds.loc[trainMask, "Station"])) < ns
-    or len(np.unique(ds.loc[testMask, "Station"])) < ns
+    len(np.unique(ds.loc[trainInd, "Station"])) < ns
+    or len(np.unique(ds.loc[testInd, "Station"])) < ns
 ):
     trainInd = rng.choice(np.arange(n), round(n * 0.8), replace=False)
-    trainMask = np.array([index in trainInd for index in range(n)])
-    testMask = trainMask == False
+    testInd = np.delete(np.arange(n), trainInd)
 
 ## Make train/test images and labels
-x_train = ds[trainMask, ["temp", "Fe", "P"]]
-y_train = ds[trainMask, TARGETVAR]
-x_test = ds[testMask, ["temp", "Fe", "P"]]
-y_test = ds[testMask, TARGETVAR]
+x_train = ds.loc[trainInd, ["temp", "Fe", "P"]]
+y_train = ds.loc[trainInd, TARGETVAR]
+x_test = ds.loc[testInd, ["temp", "Fe", "P"]]
+y_test = ds.loc[testInd, TARGETVAR]
 
 if VERBOSE:
     n_train = len(trainInd)
@@ -49,12 +73,42 @@ if VERBOSE:
     print(f"{n_train} training sample(s).")
     print(f"{n_test} test sample(s).")
 
-### Train Baseline Model ###
-print(f"Theoretical Model:\n{'=' * 32}")
+### Train Linear Regression Model ###
+print(f"\nLinear Regression:\n{'=' * 32}")
+# Fit Model
+linModel = LinearRegression().fit(x_train, y_train)
+
+# Report Training Results
+print(f"Fitted Parameters = {linModel.coef_}")
+print(f"Training loss = {linModel.score(x_train, y_train)}")
+print(f"Test loss = {linModel.score(x_test, y_test)}")
+
+# Report Per-Station Fits (WIP)
+if PERSTATION:
+    tempModel = LinearRegression()
+    for s in np.unique_counts(ds["Station"]).values:
+        statInd = np.delete(np.append(ds[ds["Station"] == s].index, testInd), testInd)
+        tempModel.fit(x_train.loc[statInd, :], y_train[statInd])
+        print(f"Station {s} params = {tempModel.coef_}")
+
+### Train Logistic Regression Model ###
+# Fit Model
+logModel = 5
+
+# Report Training Results
+# BLANK
+
+# Report Per-Station Fits
+if PERSTATION:
+    blank = 5
+
+### Train Baseline Model (WIP) ###
+print(f"\nTheoretical Model:\n{'=' * 32}")
 # Training
-model1 = cm(nr=2)
+theoryModel = cm(nr=2)
+"""
 epochsTrained = 10
-lossHist_train, lossHist_test = model1.fit(
+lossHist_train, lossHist_test = theoryModel.fit(
     x_train, y_train, epochs=epochsTrained, valX=x_test, valy=y_test, verbose=VERBOSE
 )
 
@@ -68,15 +122,45 @@ ax.set_xlabel("Epochs")
 ax.set_ylabel("Loss")
 ax.legend()
 
-fig.savefig(resultsdir + f"graph_{TARGETVAR}_theory_training.png")
+fig.savefig(resultsdir + f"graph_theory_{TARGETABREV}_training.png")
 if SHOWPLOTS:
     fig.show()
+"""
 
 ### Train Decision Tree Model ###
+# Fit Model
+treeModel = DecisionTreeRegressor(random_state=RNGSEED)
+
+# Report Training Results
 # BLANK
 
-### Train ??? ###
+# Report Per-Station Fits
+if PERSTATION:
+    blank = 5
+
+### Train Random Forest Model ###
+# Fit Model
+rfModel = RandomForestRegressor(random_state=RNGSEED)
+
+# Report Training Results
 # BLANK
+
+# Report Per-Station Fits
+if PERSTATION:
+    blank = 5
 
 ### Save Trained Models ###
-# BLANK
+with open(modeldir + f"lin_{TARGETABREV}.pkl", "wb") as f:
+    pickle.dump(linModel, f)
+
+with open(modeldir + f"log_{TARGETABREV}.pkl", "wb") as f:
+    pickle.dump(logModel, f)
+
+with open(modeldir + f"theory_{TARGETABREV}.pkl", "wb") as f:
+    pickle.dump(theoryModel, f)
+
+with open(modeldir + f"tree_{TARGETABREV}.pkl", "wb") as f:
+    pickle.dump(treeModel, f)
+
+with open(modeldir + f"rf_{TARGETABREV}.pkl", "wb") as f:
+    pickle.dump(rfModel, f)

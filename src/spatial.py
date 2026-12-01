@@ -1,139 +1,158 @@
 ### Imports ###
-import sys
 import numpy as np
 import pandas as pd
-import plots
-import gsmodels
 
-### Intake commandline argument ###
-if len(sys.argv) != 2:
-    print(f"Correct Usage:{sys.argv[0]} [trained model filepath]")
-    exit()
-modelpath = sys.argv[1]
+import plots  # Custom plotting for geostats purposes
+import gsmodels  # Code for geostats analysis
 
-### Directories ###
+import pickle
+import sys
+
+### Directories and Constants ###
 datadir = "../data/processed/"
+modeldir = "../models/"
+resultsdir = "../results/"
 
-### Load Full Data & Trained Model ###
+TARGETVAR = "N2_fix"
+TARGETNAME = "Nitrogen Fixed"
+TARGETABREV = "N2"
+INTERPSCALE = 1  # cell height/width in interpolation grid
+CALCMAP = True  # Save(T) or Load(F) kriging map data from file
+VERBOSE = True
+DEBUG = False  # Plot kriging maps differently
+
+### Intake commandline arguments ###
+if len(sys.argv) != 4 and len(sys.argv) != 7:
+    print(
+        f"Correct Usage:{sys.argv[0]} (model file name) (model name) (model abbrev) [target column name] [target name] [target abbrev]"
+    )
+    exit()
+MODELFILE = sys.argv[1]
+MODELNAME = sys.argv[2]
+MODELABREV = sys.argv[3]
+if len(sys.argv) > 4:
+    TARGETVAR = sys.argv[4]
+    TARGETNAME = sys.argv[5]
+    TARGETABREV = sys.argv[6]
+
+### Load Full Data & Trained Model Residuals ###
+# Full Data
 fullData = pd.read_csv(datadir + "data.csv")
-# model = ?
+
+# Get Model Residuals
+with open(modeldir + MODELFILE, "rb") as f:
+    model = pickle.load(f)
+if VERBOSE:
+    print(f"Model Object Type: {type(model)}")
+
+fullData["res"] = fullData[TARGETVAR] - model.predict(fullData[["temp", "Fe", "P"]])
+resData = fullData[["Longitude", "Latitude", "res"]]
 
 ### Setup for Variogram Calculations ###
-# dim = (5, 5)
-longcoords = np.unique_counts(fullData["Longitude"]).values
-latcoords = np.unique_counts(fullData["Latitude"]).values
+# Setup Coordinates
+longmin, longmax = np.amin(resData["Longitude"]), np.amax(resData["Longitude"])
+longcoords = np.arange(longmin, longmax, INTERPSCALE)
 
-### Get Variogram Cloud (WIP) ###
-"""
-lags, gammas, npairs = models.getEmpVario(
-    bestTimeSlice,
-    (latcoords, altcoords),
-    [0, 1],
-    10,
+latmin, latmax = np.amin(resData["Latitude"]), np.amax(resData["Latitude"])
+latcoords = np.arange(latmin, latmax, INTERPSCALE)
+
+dim = (len(longcoords), len(latcoords))
+
+# Place residuals onto interpolation grid
+resGrid = np.full(dim, np.nan)
+resIndices = []
+for _, row in resData.iterrows():
+    longIndex = int(
+        np.round((dim[0] - 1) * (row["Longitude"] - longmin) / (longmax - longmin))
+    )
+    latIndex = int(
+        np.round((dim[1] - 1) * (row["Latitude"] - latmin) / (latmax - latmin))
+    )
+    resIndices.append((longIndex, latIndex))
+    resGrid[longIndex, latIndex] = row["res"]
+
+### Get Variogram Cloud ###
+lags, gammas, npairs = gsmodels.getEmpVario(
+    resGrid,
+    (longcoords, latcoords),
+    [0, 1],  # axes long which the coordinates apply
+    10,  # number of fixed width bins
     graph=True,
-    graphTitle="Residuals Variogram Cloud",
-    graphFilename="graph_varIso",
+    graphTitle=f"{MODELNAME} {TARGETNAME} Residuals",
+    graphFilename=resultsdir + f"graph_{MODELABREV}_{TARGETABREV}_varIso",
 )
-"""
 
-### Fit Variogram Models (WIP) ###
-"""
-gaussParams, _ = models.fitVario([0.6, 100, 0.2], lags, vars, npairs, 0)
-expParams, _ = models.fitVario([0.6, 100, 0.2], lags, vars, npairs, 1)
-# sineParams, _ = models.fitVario([1, 1, 0], lags, vars, npairs, 2)
-powerParams, _ = models.fitVario([0.002, 1.5, 0.03], lags, vars, npairs, 3)
+### Fit Isotropic Variogram Models ###
+gaussParamsGuess = [0.03, 15, 0.01]
+gaussParams, fval = gsmodels.fitVarFun(
+    gaussParamsGuess,
+    lags,
+    gammas,
+    npairs,
+    lambda params, lag: gsmodels.varfun_basic(params, lag, 0),
+)
+gaussModel = lambda x: gsmodels.varfun_basic(gaussParams, x, 0)
+if VERBOSE:
+    print(f"Gaussian Variogram Loss = {fval:.5e}")
 
-gaussModel = lambda x: models.vario(gaussParams, x, 0)
-expModel = lambda x: models.vario(expParams, x, 1)
-# sineModel = lambda x: models.vario(sineParams, x, 2)
-powerModel = lambda x: models.vario(powerParams, x, 3)
+expParamsGuess = [0.01, 15, 0.01]
+expParams, fval = gsmodels.fitVarFun(
+    expParamsGuess,
+    lags,
+    gammas,
+    npairs,
+    lambda params, lag: gsmodels.varfun_basic(params, lag, 1),
+)
+expModel = lambda x: gsmodels.varfun_basic(expParams, x, 1)
+if VERBOSE:
+    print(f"Exponential Variogram Loss = {fval:.5e}")
 
 plots.plot_varioFit(
     lags,
     vars,
     npairs,
-    [gaussModel, expModel, powerModel],
-    ["Gaussian", "Exponential", "Power"],
+    [gaussModel, expModel],
+    ["Gaussian", "Exponential"],
     "Semivariance",
-    f"Isotropic fits for {bestTimeStr}",
-    "graph_varIsoModel",
+    f"{MODELNAME} {TARGETNAME} Isotropic Fits",
+    resultsdir + f"graph_{MODELABREV}_{TARGETABREV}_varIsoModels",
 )
-"""
-
-### Get Station-Paired Variogram Cloud (WIP) ###
-# BLANK
-
-### Fit Station-Paired Variogram Models (WIP) ###
-"""
-gaussParams, _ = models.fitVario([0.6, 100, 0.2], lags, vars, npairs, 0)
-expParams, _ = models.fitVario([0.6, 100, 0.2], lags, vars, npairs, 1)
-# sineParams, _ = models.fitVario([1, 1, 0], lags, vars, npairs, 2)
-powerParams, _ = models.fitVario([0.002, 1.5, 0.03], lags, vars, npairs, 3)
-
-gaussModel = lambda x: models.vario(gaussParams, x, 0)
-expModel = lambda x: models.vario(expParams, x, 1)
-# sineModel = lambda x: models.vario(sineParams, x, 2)
-powerModel = lambda x: models.vario(powerParams, x, 3)
-
-plots.plot_varioFit(
-    lags,
-    vars,
-    npairs,
-    [gaussModel, expModel, powerModel],
-    ["Gaussian", "Exponential", "Power"],
-    "Semivariance",
-    f"Isotropic fits for {bestTimeStr}",
-    "graph_varIsoModel",
-)
-"""
 
 ### Get Kriging Maps ###
-"""
-kmeanan, kvar = gsmodels.getKrigingMap(
-    model,
-    krig_hcoords,
-    krig_vcoords,
-    load=(not calc),
-    save=(calc),
-    filename=f"{chosenvarname}_{methodname}_{modelname}{slice_suffix}{extra_suffix}_{fitmodelname}",
+## Choose Variogram Model (WIP)
+chosenModelName = "Isotropic Exponential"
+chosenModel = gsmodels.GSBasic(expParams, 1, name=chosenModelName, useCovar=False)
+
+## Set optional arguments (WIP)
+krig_args = {}
+krig_interp_kwargs = {}
+
+## Calculate/Load Kriging map data
+kmean, kvar = gsmodels.getKrigingMap(
+    chosenModel,
+    longcoords,
+    latcoords,
+    load=(not CALCMAP),
+    save=(CALCMAP),
+    filename=resultsdir + f"{MODELABREV}_{TARGETABREV}_ok",
     debug=DEBUG,
     **krig_args,
 )
 
-## Graphing
-if graph and kmean.size > 0:
+## Graph Kriging maps
+if kmean.size > 0:
     # Residual Interpolation
     plots.graphKrigMaps(
-        data_ds,
+        resGrid,
         kmean,
         kvar,
         np.nanmean(kmean),
-        filename=f"graph_{chosenvarname}_{methodname}_{modelname}{slice_suffix}{extra_suffix}_{fitmodelname}",
-        graphTitle=f"{methodname_long} Results",
-        graphSubTitle=f"({slice_string},  {fitmodelname_long},  {modelname_long}{extra_string})",
-        original=(res if DEBUG else []),
-        original_points=(points if DEBUG else []),
+        filename=resultsdir + f"graph_{MODELABREV}_{TARGETABREV}_ok",
+        graphTitle=f"{MODELNAME} {TARGETNAME} Kriging Results",
+        graphSubTitle=f"({chosenModelName})",
+        original=(resGrid if DEBUG else []),
+        original_points=(resIndices if DEBUG else []),
         original_check=DEBUG,
-        logvar=logvar,
+        # logvar=True, # Apply log to variance map
         **krig_interp_kwargs,
     )
-
-    # Full Interpolation
-    if predictor is not None:
-        pred = predictor.predict(krig_points).reshape(np.shape(kmean))
-        plots.graphKrigMaps(
-            data_ds,
-            kmean + pred,
-            kvar,
-            np.nanmean(kmean + pred),
-            filename=f"graph_{chosenvarname}_{methodname}_{modelname}{slice_suffix}{extra_suffix}_{fitmodelname}Full",
-            meanLabel="Kriging Mean + Trend",
-            graphTitle=f"{methodname_long} Interpolation",
-            graphSubTitle=f"({slice_string},  {fitmodelname_long},  {modelname_long}{extra_string})",
-            logvar=logvar,
-            **krig_interp_kwargs,
-        )
-
-    # Close Figures
-    plt.close("all")
-"""
