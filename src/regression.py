@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 
 from sklearn.linear_model import LinearRegression
 import statsmodels.api as sm
+from statsmodels.genmod.families.links import Logit as LogRegLink
 from chemModel import ChemModel as cm  # Custom Theory Model
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.ensemble import RandomForestRegressor
@@ -20,6 +21,7 @@ resultsdir = "../results/"
 
 TARGETVAR = "N2_fix"
 TARGETABREV = "N2"
+TUNING = True  # Will tune hyperparameters (expensive) instead of using in-place values
 PERSTATION = True  # Run and show per-station fitted param values
 RNGSEED = 42
 SHOWPLOTS = True
@@ -43,8 +45,8 @@ if VERBOSE:
     print(
         f'Removed {len(ds[np.isnan(ds[TARGETVAR])].index)} row(s) with missing "{TARGETVAR}" value.'
     )
-ds.drop(ds[np.isnan(ds[TARGETVAR])].index, inplace=True)
-ds.reset_index(inplace=True)
+ds = ds.drop(ds[np.isnan(ds[TARGETVAR])].index)
+ds = ds.reset_index()
 
 n = np.shape(ds)[0]
 ns = len(np.unique_counts(ds["Station"]).values)
@@ -93,38 +95,52 @@ print(f"\nLinear Regression:\n{'=' * 32}")
 linModel = LinearRegression().fit(x_train, y_train)
 
 # Report Training Results
-print(f"Fitted Parameters = {linModel.coef_}")
-print(f"Training loss = {linModel.score(x_train, y_train)}")
-print(f"Test loss = {linModel.score(x_test, y_test)}")
+print(f"Fitted Parameters = {linModel.intercept_:.8e}, {linModel.coef_}")
+print(f"Training R^2 = {linModel.score(x_train, y_train)}")
+print(f"Test R^2 = {linModel.score(x_test, y_test)}\n")
 
 # Report Per-Station Fits
 if PERSTATION:
     tempModel = LinearRegression()
     for i in range(ns):
         tempModel.fit(x_train_stat[i], y_train_stat[i])
-        print(f"Station {stat[i]} params = {tempModel.coef_}")
+        print(
+            f"Station {stat[i]} params = {tempModel.intercept_:8e}, {tempModel.coef_}"
+        )
 
 
-### Train Logistic Regression Model ### (WIP)
+### Train Logistic Regression Model ###
 print(f"\nLogistic Regression:\n{'=' * 32}")
 # Fit Model
-logModel = LinearRegression().fit(x_train, y_train)
+x_train_intercept = sm.add_constant(x_train)
+logRegConfig = sm.families.Binomial(LogRegLink(), check_link=True)
+logModel = sm.GLM(y_train, x_train_intercept, family=logRegConfig)
+logRes = logModel.fit()
 
 # Report Training Results
-print(f"Fitted Parameters = {linModel.coef_}")
-print(f"Training loss = {linModel.score(x_train, y_train)}")
-print(f"Test loss = {linModel.score(x_test, y_test)}")
+print(logRes.summary())
+print(f"Fitted Parameters = {logRes.params}")
+print(f"Training log-likelihood = {logRes.llf}")
+x_test_intercept = sm.add_constant(x_test)
+tempModel = sm.GLM(y_test, x_test_intercept, family=logRegConfig)
+print(f"Test Log-Likelihood = {tempModel.loglike(logRes.params)}\n")
 
 # Report Per-Station Fits
 if PERSTATION:
-    tempModel = LinearRegression()
     for i in range(ns):
-        tempModel.fit(x_train_stat[i], y_train_stat[i])
-        print(f"Station {stat[i]} params = {tempModel.coef_}")
+        tempModel = sm.GLM(
+            y_train_stat[i],
+            sm.add_constant(x_train_stat[i]),
+            family=logRegConfig,
+        )
+        tempRes = tempModel.fit()
+        print(f" > Station {stat[i]} params = {tempRes.params}")
 
 
 ### Train Theory Model ### (WIP)
 print(f"\nTheoretical Model:\n{'=' * 32}")
+theoryModel = 3  # WIP
+"""
 # Fit Model
 theoryModel = cm(nr=2).fit(x_train, y_train)
 
@@ -133,7 +149,7 @@ print(f"Fitted Parameters = {linModel.coef_}")
 print(f"Training loss = {linModel.score(x_train, y_train)}")
 print(f"Test loss = {linModel.score(x_test, y_test)}")
 
-"""
+
 # Loss history graph
 fig, ax = plt.subplots()
 fig.suptitle("Theory Model Training History")
@@ -147,58 +163,102 @@ ax.legend()
 fig.savefig(resultsdir + f"graph_theory_{TARGETABREV}_training.png")
 if SHOWPLOTS:
     fig.show()
-"""
 
 # Report Per-Station Fits
 if PERSTATION:
     tempModel = LinearRegression()
     for i in range(ns):
         tempModel.fit(x_train_stat[i], y_train_stat[i])
-        print(f"Station {stat[i]} params = {tempModel.coef_}")
+        print(f" > Station {stat[i]} params = {tempModel.coef_}")
+"""
 
 
-### Train Decision Tree Regression Model ### (WIP)
+### Train Decision Tree Regression Model ###
 print(f"\nDecision Tree Regression:\n{'=' * 32}")
-# Tune Hyperparameters (WIP)
-treeModel = DecisionTreeRegressor(random_state=RNGSEED)
-# GridSearch
+# Tune Hyperparameters
+hyperParams = {
+    "ccp_alpha": 3.3754208501919073e-10,  # Coefficient for tree size penalty
+}  # Default Values
+treeModel = DecisionTreeRegressor(random_state=RNGSEED, **hyperParams)
 
-# Fit Tuned Model
+if TUNING:
+    path = treeModel.cost_complexity_pruning_path(x_train, y_train)
+    param_grid = {"ccp_alpha": path.ccp_alphas}
+    treeCV = skmod.GridSearchCV(
+        treeModel, param_grid, cv=5, scoring="neg_mean_squared_error"
+    )
+    treeCV.fit(x_train, y_train)
+
+    hyperParams = treeCV.best_params_
+    treeModel = treeCV.best_estimator_
+
+    if VERBOSE:
+        print(f"Grid Search Values:")
+        for key, value in param_grid.items():
+            print(f" > {key}: {value}")
+
+print(f"Hyperparameter Values:")
+for key, value in hyperParams.items():
+    print(f" > {key} = {value}")
+
+# Fit Model
 treeModel = treeModel.fit(x_train, y_train)
 
 # Report Training Results
-print(f"Fitted Parameters = {linModel.coef_}")
-print(f"Training loss = {linModel.score(x_train, y_train)}")
-print(f"Test loss = {linModel.score(x_test, y_test)}")
-
-# Report Per-Station Fits
-if PERSTATION:
-    tempModel = LinearRegression()
-    for i in range(ns):
-        tempModel.fit(x_train_stat[i], y_train_stat[i])
-        print(f"Station {stat[i]} params = {tempModel.coef_}")
+print(f"\nFitted Tree Depth = {treeModel.get_depth()}")
+print(f"Fitted Number of Leaves = {treeModel.get_n_leaves()}")
+print(f"Training R^2 = {treeModel.score(x_train, y_train)}")
+print(f"Test R^2 = {treeModel.score(x_test, y_test)}")
 
 
-### Train Random Forest Regression Model ### (WIP)
+### Train Random Forest Regression Model ###
 print(f"\nRandom Forest Regression:\n{'=' * 32}")
-# Tune Hyperparameters (WIP)
-rfModel = RandomForestRegressor(random_state=RNGSEED)
-# GridSearch
+# Tune Hyperparameters
+hyperParams = {
+    "ccp_alpha": 1.519911082952933e-09,  # Coefficient for tree size penalty
+    "n_estimators": 5,  # Number of trees in Forest
+    "max_features": "sqrt",  # Predictors used per tree
+    # "oob_score": True,  # Use Out-Of Bag Validation Scoring
+}  # Default Values
+rfModel = RandomForestRegressor(random_state=RNGSEED, **hyperParams)
+
+if TUNING:
+    param_grid = {
+        "ccp_alpha": 10 ** np.linspace(-10, -1, 100),
+        "n_estimators": range(2, 15),
+    }
+    rfCV = skmod.GridSearchCV(
+        rfModel, param_grid, cv=5, scoring="neg_mean_squared_error"
+    )
+    rfCV.fit(x_train, y_train)
+
+    hyperParams["ccp_alpha"] = rfCV.best_params_["ccp_alpha"]
+    hyperParams["n_estimators"] = rfCV.best_params_["n_estimators"]
+    rfModel = rfCV.best_estimator_
+
+    if VERBOSE:
+        print(f"Grid Search Values:")
+        for key, value in param_grid.items():
+            print(f" > {key}: {value}")
+
+print(f"Hyperparameter Values:")
+for key, value in hyperParams.items():
+    print(f" > {key} = {value}")
 
 # Fit Model
 rfModel = rfModel.fit(x_train, y_train)
 
 # Report Training Results
-print(f"Fitted Parameters = {linModel.coef_}")
-print(f"Training loss = {linModel.score(x_train, y_train)}")
-print(f"Test loss = {linModel.score(x_test, y_test)}")
+print(f"\nTraining R^2 = {rfModel.score(x_train, y_train)}")
+print(f"Test R^2 = {rfModel.score(x_test, y_test)}")
 
-# Report Per-Station Fits
-if PERSTATION:
-    tempModel = LinearRegression()
-    for i in range(ns):
-        tempModel.fit(x_train_stat[i], y_train_stat[i])
-        print(f"Station {stat[i]} params = {tempModel.coef_}")
+# Plot Feature Importance
+fig, ax = plt.subplots()
+ax.barh(np.arange(np.shape(x_train)[1]), rfModel.feature_importances_)
+ax.set_yticks(np.arange(np.shape(x_train)[1]))
+ax.set_yticklabels(["Incubation\nTemperature", "P Added", "Fe Added"])
+ax.set_xlabel("Feature Importance")
+fig.savefig(resultsdir + f"graph_rf_importance.png")
 
 
 ### Save Trained Models ###
