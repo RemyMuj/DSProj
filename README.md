@@ -24,4 +24,8 @@ CURRENT: Downloads failing because of slow wifi so can not work on final downloa
 
 # Procedure for Results
 
-BLANK
+PACKAGE MANAGEMENT DETAILS
+
+Enter the source code directory and run the `genResults.sh` bash script.
+
+EXPLANATION OF OUTPUT FILE
