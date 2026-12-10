@@ -21,6 +21,9 @@ CALCMAP = True  # Save(T) or Load(F) kriging map data from file
 VERBOSE = True
 DEBUG = False  # Plot kriging maps differently
 
+VARIOBINS = 6  # Number of bins to put variogram in
+WLSOPTMETHOD = "Powell"  # WLS Optimizer for variogram fitting
+
 ### Intake commandline arguments ###
 if len(sys.argv) != 4 and len(sys.argv) != 7:
     print(
@@ -76,7 +79,7 @@ lags, gammas, npairs = gsmodels.getEmpVario(
     resGrid,
     (longcoords, latcoords),
     [0, 1],  # axes long which the coordinates apply
-    6,  # number of fixed width bins
+    VARIOBINS,  # number of fixed width bins
     graph=True,
     graphTitle=f"{MODELNAME} {TARGETNAME} Residuals",
     graphFilename=resultsdir + f"graph_{MODELABREV}_{TARGETABREV}_varIso",
@@ -90,6 +93,7 @@ gaussParams, fval = gsmodels.fitVarFun(
     gammas,
     npairs,
     lambda params, lag: gsmodels.varfun_basic(params, lag, 0),
+    method=WLSOPTMETHOD,
 )
 gaussModel = lambda x: gsmodels.varfun_basic(gaussParams, x, 0)
 if VERBOSE:
@@ -102,6 +106,7 @@ expParams, fval = gsmodels.fitVarFun(
     gammas,
     npairs,
     lambda params, lag: gsmodels.varfun_basic(params, lag, 1),
+    method=WLSOPTMETHOD,
 )
 expModel = lambda x: gsmodels.varfun_basic(expParams, x, 1)
 if VERBOSE:

@@ -137,10 +137,9 @@ if PERSTATION:
         print(f" > Station {stat[i]} params = {tempRes.params}")
 
 
+"""
 ### Train Theory Model ### (WIP)
 print(f"\nTheoretical Model:\n{'=' * 32}")
-theoryModel = 3  # WIP
-"""
 # Fit Model
 theoryModel = cm(nr=2).fit(x_train, y_train)
 
@@ -268,8 +267,8 @@ with open(modeldir + f"lin_{TARGETABREV}.pkl", "wb") as f:
 with open(modeldir + f"log_{TARGETABREV}.pkl", "wb") as f:
     pickle.dump(logModel, f)
 
-with open(modeldir + f"theory_{TARGETABREV}.pkl", "wb") as f:
-    pickle.dump(theoryModel, f)
+# with open(modeldir + f"theory_{TARGETABREV}.pkl", "wb") as f:
+#    pickle.dump(theoryModel, f)
 
 with open(modeldir + f"tree_{TARGETABREV}.pkl", "wb") as f:
     pickle.dump(treeModel, f)
