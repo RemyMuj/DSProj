@@ -1,13 +1,14 @@
 ### Imports ###
 import numpy as np
 from scipy.optimize import minimize
+from scipy.integrate import nquad
 
 
 ### Generalized Baseline Chemistry Model ###
 class ChemModel:
     """
     Chemistry model: C * e^(-beta0 / (273.15 + T)) * (beta1 + R1)^p1 * ... * (betanr + Rnr)^pnr
-    params = [C, beta0, (powers), (reactant intercepts)]
+    params = [C, beta0, (reactant intercepts), (powers)]
     nr = # of reactants so |params| = 2 + 2nr
     """
 
@@ -21,17 +22,25 @@ class ChemModel:
         ## Setup default parameter values
         if not self.params:
             self.params = [1, 1]
-            self.params = self.params + ([1] * self.nr) + ([0] * self.nr)
+            self.params = self.params + ([0] * self.nr) + ([1] * self.nr)
+
+    ### 1-Sample Production Rate Function ###
+    def _deriv(self, args):
+        """
+        args = [temperature in celsius, (reactant amounts)]
+        """
+        res = self.params[0] * np.exp(-self.params[1] / (args[0] + 273.15))
+        for i in range(0, self.nr):
+            res *= (self.params[i + 2] + args[i + 1]) ** self.params[i + nr + 2]
+        return res
 
     ### 1-Sample Prediction Function ###
     def _predict(self, args):
         """
         args = [temperature in celsius, (reactant amounts)]
         """
-        res = self.params[0] * np.exp(-self.params[1] / (args[0] + 273.15))
-        for i in range(0, self.nr, 2):
-            res *= (self.params[i + 2] + args[int(i / 2)]) ** self.params[i + 3]
-        return res
+        amountBounds
+        return nquad(self._deriv, [[], [], []])
 
     ### Full Prediction Function ###
     def predict(self, args):

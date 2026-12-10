@@ -4,6 +4,7 @@ import pandas as pd
 
 import plots  # Custom plotting for geostats purposes
 import gsmodels  # Code for geostats analysis
+import statsmodels.api as sm
 
 import pickle
 import sys
@@ -16,7 +17,7 @@ resultsdir = "../results/"
 TARGETVAR = "N2_fix"
 TARGETNAME = "Nitrogen Fixed"
 TARGETABREV = "N2"
-INTERPSCALE = 1  # cell height/width in interpolation grid
+INTERPSCALE = 0.1  # cell height/width in interpolation grid
 CALCMAP = True  # Save(T) or Load(F) kriging map data from file
 VERBOSE = True
 DEBUG = False  # Plot kriging maps differently
@@ -48,7 +49,13 @@ with open(modeldir + MODELFILE, "rb") as f:
 if VERBOSE:
     print(f"Model Object Type: {type(model)}")
 
-fullData["res"] = fullData[TARGETVAR] - model.predict(fullData[["temp", "Fe", "P"]])
+if MODELABREV == "log":  # Statsmodels being weird
+    temp = sm.add_constant(fullData[["temp", "Fe", "P"]].to_numpy())
+    fullData["res"] = fullData[TARGETVAR] - model["model"].predict(
+        model["results"].params, temp
+    )
+else:  # Regular prediction
+    fullData["res"] = fullData[TARGETVAR] - model.predict(fullData[["temp", "Fe", "P"]])
 resData = fullData[["Longitude", "Latitude", "res"]]
 
 ### Setup for Variogram Calculations ###

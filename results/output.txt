@@ -1,0 +1,225 @@
+dataproc.py:
+
+Nitrogen Results:
+#################
+regression.py:
+Removed 1 row(s) with missing "N2_fix" value.
+206 training sample(s).
+52 test sample(s).
+
+Linear Regression:
+================================
+Fitted Parameters = 1.67634601e-04, [-1.23225216e-05  5.93019493e-06  7.30727218e-07]
+Training R^2 = 0.020799599541052816
+Test R^2 = 0.11114137809602709
+
+
+Logistic Regression:
+================================
+                 Generalized Linear Model Regression Results                  
+==============================================================================
+Dep. Variable:                 N2_fix   No. Observations:                  206
+Model:                            GLM   Df Residuals:                      202
+Model Family:                Binomial   Df Model:                            3
+Link Function:                  Logit   Scale:                          1.0000
+Method:                          IRLS   Log-Likelihood:               -0.30931
+Date:                Thu, 10 Dec 2026   Deviance:                     0.031505
+Time:                        12:09:21   Pearson chi2:                   0.0374
+No. Iterations:                    11   Pseudo R-squ. (CS):          4.019e-06
+Covariance Type:            nonrobust                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const         -8.7052     10.947     -0.795      0.426     -30.160      12.750
+temp          -0.0712      3.542     -0.020      0.984      -7.014       6.872
+Fe             0.0345      5.302      0.007      0.995     -10.357      10.426
+P              0.0042      0.213      0.020      0.984      -0.414       0.423
+==============================================================================
+Fitted Parameters = const   -8.705249
+temp    -0.071245
+Fe       0.034513
+P        0.004237
+dtype: float64
+Training log-likelihood = -0.3093113946770805
+Test Log-Likelihood = -0.07552348619085374
+
+
+Decision Tree Regression:
+================================
+Grid Search Values:
+ > ccp_alpha: [0.00000000e+00 2.70821155e-11 7.60373640e-11 9.79787968e-11
+ 2.58416176e-10 3.37542085e-10]
+Hyperparameter Values:
+ > ccp_alpha = 3.3754208501919073e-10
+
+Fitted Tree Depth = 0
+Fitted Number of Leaves = 1
+Training R^2 = 2.220446049250313e-16
+Test R^2 = -0.0013926125165233394
+
+Random Forest Regression:
+================================
+Grid Search Values:
+ > ccp_alpha: [1.00000000e-10 1.23284674e-10 1.51991108e-10 1.87381742e-10
+ 2.31012970e-10 2.84803587e-10 3.51119173e-10 4.32876128e-10
+ 5.33669923e-10 6.57933225e-10 8.11130831e-10 1.00000000e-09
+ 1.23284674e-09 1.51991108e-09 1.87381742e-09 2.31012970e-09
+ 2.84803587e-09 3.51119173e-09 4.32876128e-09 5.33669923e-09
+ 6.57933225e-09 8.11130831e-09 1.00000000e-08 1.23284674e-08
+ 1.51991108e-08 1.87381742e-08 2.31012970e-08 2.84803587e-08
+ 3.51119173e-08 4.32876128e-08 5.33669923e-08 6.57933225e-08
+ 8.11130831e-08 1.00000000e-07 1.23284674e-07 1.51991108e-07
+ 1.87381742e-07 2.31012970e-07 2.84803587e-07 3.51119173e-07
+ 4.32876128e-07 5.33669923e-07 6.57933225e-07 8.11130831e-07
+ 1.00000000e-06 1.23284674e-06 1.51991108e-06 1.87381742e-06
+ 2.31012970e-06 2.84803587e-06 3.51119173e-06 4.32876128e-06
+ 5.33669923e-06 6.57933225e-06 8.11130831e-06 1.00000000e-05
+ 1.23284674e-05 1.51991108e-05 1.87381742e-05 2.31012970e-05
+ 2.84803587e-05 3.51119173e-05 4.32876128e-05 5.33669923e-05
+ 6.57933225e-05 8.11130831e-05 1.00000000e-04 1.23284674e-04
+ 1.51991108e-04 1.87381742e-04 2.31012970e-04 2.84803587e-04
+ 3.51119173e-04 4.32876128e-04 5.33669923e-04 6.57933225e-04
+ 8.11130831e-04 1.00000000e-03 1.23284674e-03 1.51991108e-03
+ 1.87381742e-03 2.31012970e-03 2.84803587e-03 3.51119173e-03
+ 4.32876128e-03 5.33669923e-03 6.57933225e-03 8.11130831e-03
+ 1.00000000e-02 1.23284674e-02 1.51991108e-02 1.87381742e-02
+ 2.31012970e-02 2.84803587e-02 3.51119173e-02 4.32876128e-02
+ 5.33669923e-02 6.57933225e-02 8.11130831e-02 1.00000000e-01]
+ > n_estimators: range(2, 15)
+Hyperparameter Values:
+ > ccp_alpha = 1.519911082952933e-09
+ > n_estimators = 3
+ > max_features = sqrt
+
+Training R^2 = -0.00039556645089700027
+Test R^2 = -0.0037455430143420454
+
+spatial.py:
+Model Object Type: <class 'sklearn.linear_model._base.LinearRegression'>
+Gaussian Variogram Loss = 1.09552e-11
+Exponential Variogram Loss = 1.47044e-11
+Global mean= -2.3847577393861893e-05
+Model Object Type: <class 'dict'>
+Gaussian Variogram Loss = 1.09552e-11
+Exponential Variogram Loss = 1.47044e-11
+Global mean= -2.1976749637313092e-05
+Model Object Type: <class 'sklearn.tree._classes.DecisionTreeRegressor'>
+Gaussian Variogram Loss = 1.09552e-11
+Exponential Variogram Loss = 1.47044e-11
+Global mean= -1.8423401559191158e-05
+Model Object Type: <class 'sklearn.ensemble._forest.RandomForestRegressor'>
+Gaussian Variogram Loss = 1.09552e-11
+Exponential Variogram Loss = 1.47044e-11
+Global mean= -2.2060780199967842e-05
+
+Carbon Results:
+#################
+regression.py:
+Removed 3 row(s) with missing "C_fix" value.
+205 training sample(s).
+51 test sample(s).
+
+Linear Regression:
+================================
+Fitted Parameters = 1.19688440e-02, [-2.16989683e-04 -6.60063293e-04  1.98406683e-05]
+Training R^2 = 0.0036607024945025657
+Test R^2 = -0.04316394615007191
+
+
+Logistic Regression:
+================================
+                 Generalized Linear Model Regression Results                  
+==============================================================================
+Dep. Variable:                  C_fix   No. Observations:                  205
+Model:                            GLM   Df Residuals:                      201
+Model Family:                Binomial   Df Model:                            3
+Link Function:                  Logit   Scale:                          1.0000
+Method:                          IRLS   Log-Likelihood:                -10.594
+Date:                Thu, 10 Dec 2026   Deviance:                       2.7490
+Time:                        12:10:21   Pearson chi2:                     3.72
+No. Iterations:                     7   Pseudo R-squ. (CS):          6.673e-05
+Covariance Type:            nonrobust                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const         -4.4154      1.296     -3.406      0.001      -6.956      -1.875
+temp          -0.0191      0.437     -0.044      0.965      -0.876       0.838
+Fe            -0.0581      0.657     -0.088      0.930      -1.347       1.230
+P              0.0017      0.026      0.066      0.947      -0.050       0.053
+==============================================================================
+Fitted Parameters = const   -4.415423
+temp    -0.019088
+Fe      -0.058141
+P        0.001746
+dtype: float64
+Training log-likelihood = -10.594191378497555
+Test Log-Likelihood = -2.4441029909878584
+
+
+Decision Tree Regression:
+================================
+Grid Search Values:
+ > ccp_alpha: [0.00000000e+00 1.47103457e-07 1.59024053e-07 3.84876811e-07
+ 9.62790324e-07]
+Hyperparameter Values:
+ > ccp_alpha = 9.62790323746214e-07
+
+Fitted Tree Depth = 0
+Fitted Number of Leaves = 1
+Training R^2 = 0.0
+Test R^2 = -0.008700830975791884
+
+Random Forest Regression:
+================================
+Grid Search Values:
+ > ccp_alpha: [1.00000000e-10 1.23284674e-10 1.51991108e-10 1.87381742e-10
+ 2.31012970e-10 2.84803587e-10 3.51119173e-10 4.32876128e-10
+ 5.33669923e-10 6.57933225e-10 8.11130831e-10 1.00000000e-09
+ 1.23284674e-09 1.51991108e-09 1.87381742e-09 2.31012970e-09
+ 2.84803587e-09 3.51119173e-09 4.32876128e-09 5.33669923e-09
+ 6.57933225e-09 8.11130831e-09 1.00000000e-08 1.23284674e-08
+ 1.51991108e-08 1.87381742e-08 2.31012970e-08 2.84803587e-08
+ 3.51119173e-08 4.32876128e-08 5.33669923e-08 6.57933225e-08
+ 8.11130831e-08 1.00000000e-07 1.23284674e-07 1.51991108e-07
+ 1.87381742e-07 2.31012970e-07 2.84803587e-07 3.51119173e-07
+ 4.32876128e-07 5.33669923e-07 6.57933225e-07 8.11130831e-07
+ 1.00000000e-06 1.23284674e-06 1.51991108e-06 1.87381742e-06
+ 2.31012970e-06 2.84803587e-06 3.51119173e-06 4.32876128e-06
+ 5.33669923e-06 6.57933225e-06 8.11130831e-06 1.00000000e-05
+ 1.23284674e-05 1.51991108e-05 1.87381742e-05 2.31012970e-05
+ 2.84803587e-05 3.51119173e-05 4.32876128e-05 5.33669923e-05
+ 6.57933225e-05 8.11130831e-05 1.00000000e-04 1.23284674e-04
+ 1.51991108e-04 1.87381742e-04 2.31012970e-04 2.84803587e-04
+ 3.51119173e-04 4.32876128e-04 5.33669923e-04 6.57933225e-04
+ 8.11130831e-04 1.00000000e-03 1.23284674e-03 1.51991108e-03
+ 1.87381742e-03 2.31012970e-03 2.84803587e-03 3.51119173e-03
+ 4.32876128e-03 5.33669923e-03 6.57933225e-03 8.11130831e-03
+ 1.00000000e-02 1.23284674e-02 1.51991108e-02 1.87381742e-02
+ 2.31012970e-02 2.84803587e-02 3.51119173e-02 4.32876128e-02
+ 5.33669923e-02 6.57933225e-02 8.11130831e-02 1.00000000e-01]
+ > n_estimators: range(2, 15)
+Hyperparameter Values:
+ > ccp_alpha = 4.328761281083061e-06
+ > n_estimators = 3
+ > max_features = sqrt
+
+Training R^2 = -4.203116450285371e-05
+Test R^2 = -0.007327785137011267
+
+spatial.py:
+Model Object Type: <class 'sklearn.linear_model._base.LinearRegression'>
+Gaussian Variogram Loss = 5.44577e-05
+Exponential Variogram Loss = 7.62179e-05
+Global mean= -0.0025220671073397194
+Model Object Type: <class 'dict'>
+Gaussian Variogram Loss = 5.44577e-05
+Exponential Variogram Loss = 7.62179e-05
+Global mean= -0.002501377359916914
+Model Object Type: <class 'sklearn.tree._classes.DecisionTreeRegressor'>
+Gaussian Variogram Loss = 5.44577e-05
+Exponential Variogram Loss = 7.62179e-05
+Global mean= -0.0030445584794733587
+Model Object Type: <class 'sklearn.ensemble._forest.RandomForestRegressor'>
+Gaussian Variogram Loss = 5.44577e-05
+Exponential Variogram Loss = 7.62179e-05
+Global mean= -0.0029512397802863625

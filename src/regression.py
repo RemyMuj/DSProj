@@ -22,9 +22,9 @@ resultsdir = "../results/"
 TARGETVAR = "N2_fix"
 TARGETABREV = "N2"
 TUNING = True  # Will tune hyperparameters (expensive) instead of using in-place values
-PERSTATION = True  # Run and show per-station fitted param values
+PERSTATION = False  # Run and show per-station fitted param values
 RNGSEED = 42
-SHOWPLOTS = True
+SHOWPLOTS = False
 VERBOSE = True
 
 ### Intake optional commandline arguments ###
@@ -264,8 +264,9 @@ fig.savefig(resultsdir + f"graph_rf_importance.png")
 with open(modeldir + f"lin_{TARGETABREV}.pkl", "wb") as f:
     pickle.dump(linModel, f)
 
+logSav = {"model": logModel, "results": logRes}
 with open(modeldir + f"log_{TARGETABREV}.pkl", "wb") as f:
-    pickle.dump(logModel, f)
+    pickle.dump(logSav, f)
 
 # with open(modeldir + f"theory_{TARGETABREV}.pkl", "wb") as f:
 #    pickle.dump(theoryModel, f)
