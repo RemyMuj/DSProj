@@ -6,7 +6,6 @@ import matplotlib.pyplot as plt
 from sklearn.linear_model import LinearRegression
 import statsmodels.api as sm
 from statsmodels.genmod.families.links import Logit as LogRegLink
-from chemModel import ChemModel as cm  # Custom Theory Model
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.ensemble import RandomForestRegressor
 import sklearn.model_selection as skmod
@@ -136,42 +135,6 @@ if PERSTATION:
         tempRes = tempModel.fit()
         print(f" > Station {stat[i]} params = {tempRes.params}")
 
-
-"""
-### Train Theory Model ### (WIP)
-print(f"\nTheoretical Model:\n{'=' * 32}")
-# Fit Model
-theoryModel = cm(nr=2).fit(x_train, y_train)
-
-# Report Training Results
-print(f"Fitted Parameters = {linModel.coef_}")
-print(f"Training loss = {linModel.score(x_train, y_train)}")
-print(f"Test loss = {linModel.score(x_test, y_test)}")
-
-
-# Loss history graph
-fig, ax = plt.subplots()
-fig.suptitle("Theory Model Training History")
-
-ax.plot(np.arange(1, epochsTrained + 1), lossHist_train, label="Training Data")
-ax.plot(np.arange(1, epochsTrained + 1), lossHist_test, label="Test Data")
-ax.set_xlabel("Epochs")
-ax.set_ylabel("Loss")
-ax.legend()
-
-fig.savefig(resultsdir + f"graph_theory_{TARGETABREV}_training.png")
-if SHOWPLOTS:
-    fig.show()
-
-# Report Per-Station Fits
-if PERSTATION:
-    tempModel = LinearRegression()
-    for i in range(ns):
-        tempModel.fit(x_train_stat[i], y_train_stat[i])
-        print(f" > Station {stat[i]} params = {tempModel.coef_}")
-"""
-
-
 ### Train Decision Tree Regression Model ###
 print(f"\nDecision Tree Regression:\n{'=' * 32}")
 # Tune Hyperparameters
@@ -267,9 +230,6 @@ with open(modeldir + f"lin_{TARGETABREV}.pkl", "wb") as f:
 logSav = {"model": logModel, "results": logRes}
 with open(modeldir + f"log_{TARGETABREV}.pkl", "wb") as f:
     pickle.dump(logSav, f)
-
-# with open(modeldir + f"theory_{TARGETABREV}.pkl", "wb") as f:
-#    pickle.dump(theoryModel, f)
 
 with open(modeldir + f"tree_{TARGETABREV}.pkl", "wb") as f:
     pickle.dump(treeModel, f)
