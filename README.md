@@ -17,7 +17,12 @@ There is also a bash script, `src/genResults.sh`, for complete results running. 
 
 # Data Download
 
-1. The unzipped form of the NCEI dataset used should be in `data/raw/` and comes in a bunch of nested folders with citation and description files. This dataset was downloaded from [this page](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:0278827) using the option that results in a `.tsv` file. The current version in this repository was downloaded on October 27th, 2026. The NCEI website began undergoing a cloud data overhaul, so this page is not currently responding to retrace more specific directions.
+The unzipped form of the NCEI dataset used should be in `data/raw/` and comes in a bunch of nested folders with citation and description files. This dataset was downloaded from [this page](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:0278827) using the option that results in a `.tsv` file. The current version in this repository was downloaded on October 27th, 2026. The NCEI website began undergoing a cloud data overhaul, so this page is not currently responding to retrace more specific directions.
+
+The license for the data provided in `data/raw` is [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/legalcode.en#s3a). Use of this unaltered dataset should be cited like so:
+```
+Hutchins, D., and Webb, E. Nitrogen and carbon fixation rates from bulk water samples from rv/atlantic cruise at39-05, feb-mar 2018. NOAA National Centers for Environmental Information (2020), 376. Accessed 10/27/26.
+```
 
 # Procedure for Results
 
